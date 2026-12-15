@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SI-PERAK AI · SD Negeri Pondok Kelor</title>
+  <meta name="description" content="SI-PERAK AI — Sistem Perangkat Ajar Kurikulum Mendalam Berbasis AI, SD Negeri Pondok Kelor, Kec. Sepatan Timur.">
+  <meta name="theme-color" content="#162C48" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+  <!-- PWA: dapat dipasang di layar utama HP / PC -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="48x48" href="./icons/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SI-PERAK AI">
+  <!-- Fon & gaya disajikan sendiri (tanpa CDN); fon utama dimuat lebih dulu -->
+  <link rel="preload" href="./css/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./css/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/fonts.css?v=2.0.0">
+  <link rel="stylesheet" href="./css/style.css?v=2.0.0">
+  <script>try{var t=localStorage.getItem('siperak_tema');if(t)document.documentElement.setAttribute('data-theme',t.replace(/"/g,''));}catch(e){}</script>
+  <script>
+    window.__galatAwal = function (pesan) {
+      var s = document.getElementById('splash'), m = document.getElementById('splashMsg'), b = document.getElementById('splashBar');
+      if (!s || s.hidden || !m) return;
+      if (b) b.style.display = 'none';
+      m.hidden = false;
+      m.innerHTML = '<b>Aplikasi belum dapat dimuat.</b><div style="margin:6px 0 12px;word-break:break-word">' + String(pesan).replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }) + '</div>' +
+        '<button class="btn btn-primary" onclick="location.reload()">Muat ulang</button>' +
+        (window.tampilLogin ? ' <button class="btn btn-ghost" onclick="tampilLogin({})">Masuk dengan PIN</button>' : '');
+    };
+    window.addEventListener('error', function (e) { if (e.filename && /\/js\//.test(e.filename)) window.__galatAwal('Galat JavaScript: ' + (e.message || e) + ' (' + e.filename.split('/').pop() + ' baris ' + e.lineno + ')'); });
+  </script>
+</head>
+<body>
+  <!-- Bilah progres tipis untuk setiap panggilan server (tidak memblokir layar) -->
+  <div id="netbar" class="netbar" aria-hidden="true"></div>
+
+  <!-- Layar awal -->
+  <div id="splash" class="splash">
+    <div class="splash-card">
+      <div class="brand-mark lg"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
+      <div class="splash-title">SI-PERAK AI</div>
+      <div class="splash-sub">Menyiapkan ruang kerja&#8230;</div>
+      <div class="splash-bar" id="splashBar"><span></span></div>
+      <div id="splashMsg" class="splash-msg" hidden></div>
+    </div>
+  </div>
+
+  <!-- Halaman masuk -->
+  <div id="login" class="login" hidden></div>
+
+  <!-- Kerangka aplikasi (SPA) -->
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi utama"></aside>
+    <div class="sidebar-scrim" id="scrim" onclick="UI.tutupSidebar()"></div>
+    <div class="main">
+      <header id="topbar" class="topbar"></header>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+    <nav id="bottomnav" class="bottomnav" aria-label="Navigasi bawah"></nav>
+  </div>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <div id="overlay-root"></div>
+  <div id="printRoot" class="print-root" aria-hidden="true"></div>
+
+  <noscript><p style="padding:24px;text-align:center">SI-PERAK AI membutuhkan JavaScript. Aktifkan JavaScript di peramban Anda.</p></noscript>
+
+  <!-- config.js HANYA berisi URL backend (tidak ada rahasia di frontend) -->
+  <script src="./js/config.js?v=2.0.0"></script>
+  <script src="./js/ikon.js?v=2.0.0" defer></script>
+  <script src="./js/ai-setup.js?v=2.0.0" defer></script>
+  <script src="./js/app.js?v=2.0.0" defer></script>
+</body>
+</html>
